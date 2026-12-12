@@ -1,6 +1,8 @@
 {
-  "apiKey": "",
-  "authDomain": "",
-  "projectId": "",
-  "appId": ""
+  "apiKey": "AIzaSyDPi-JOGk3IF6Obq2IJFmboJHgqn9iOnyY",
+  "authDomain": "saju-d53ce.firebaseapp.com",
+  "projectId": "saju-d53ce",
+  "storageBucket": "saju-d53ce.firebasestorage.app",
+  "messagingSenderId": "102630560751",
+  "appId": "1:102630560751:web:5ebbb6fdd1aad554805c1a"
 }
