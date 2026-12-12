@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>사주운세</title><link rel="stylesheet" href="./saju.css">
-<script src="./vendor/lunar.js" defer></script><script type="module" src="./saju.mjs"></script>
+<script src="./vendor/lunar.js" defer></script><script type="module" src="./saju.mjs?v=pdf-download"></script>
 <script type="module" src="./account.mjs"></script></head><body><main class="wrap">
 <section class="account" aria-label="Google 계정">
   <div class="actions account-actions">
@@ -26,8 +26,8 @@
 <div id="report"></div>
 <div class="panel">
 <h2>결과 공유</h2>
-<p>전체 풀이 결과를 PDF로 공유합니다. 입력한 이름과 궁합 풀이가 결과에 있다면 PDF에도 들어갑니다.</p>
-<div class="actions" id="saju-share-actions"><button id="share" type="button">외부로 공유</button></div>
+<p>카카오톡 공유에서 PDF가 보이지 않으면 파일을 저장한 뒤 채팅방에 직접 첨부하세요. 입력한 이름과 궁합 풀이도 PDF에 포함됩니다.</p>
+<div class="actions" id="saju-share-actions"><button id="download-pdf" type="button">PDF 저장</button><button id="share" type="button">외부로 공유</button></div>
 <p id="share-status" role="status"></p>
 </div>
 </section>

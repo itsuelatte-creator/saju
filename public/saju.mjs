@@ -215,28 +215,49 @@ if(location.hash.startsWith("#summary=")) {
 }
 const shareStatus = select("share-status");
 const shareButton = select("share");
-shareButton.addEventListener("click",async()=>{
-  if(results.hidden || shareButton.disabled)return;
-  shareButton.disabled=true;
-  shareStatus.textContent="";
-  try{
-    const pdf = resultPdf(select("report"),document.querySelector("footer"));
-    const filename="달콤한-오락실-사주운세.pdf";
-    const file=new File([pdf],filename,{type:"application/pdf"});
-    if(navigator.share && navigator.canShare?.({files:[file]})){
-      try{
-        await navigator.share({title:"사주운세 풀이 결과",files:[file]});
-        shareStatus.textContent="PDF 공유를 완료했어요.";
-        return;
-      }catch(error){if(error.name==="AbortError")return;}
+const downloadButton = select("download-pdf");
+const pdfFilename = "사주운세-풀이.pdf";
+
+function downloadPdf(pdf) {
+  const href = URL.createObjectURL(pdf);
+  const link = make("a");
+  link.href = href;
+  link.download = pdfFilename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(href), 30000);
+  shareStatus.textContent = "다운로드한 PDF를 카카오톡 채팅방에 첨부해 주세요.";
+}
+
+async function exportPdf(share) {
+  if (results.hidden || downloadButton.disabled) return;
+  downloadButton.disabled = true;
+  shareButton.disabled = true;
+  shareStatus.textContent = "";
+  try {
+    const pdf = resultPdf(select("report"), document.querySelector("footer"));
+    if (share && navigator.share && navigator.canShare) {
+      const payload = { files: [new File([pdf], pdfFilename, { type: "application/pdf" })] };
+      if (navigator.canShare(payload)) {
+        try {
+          await navigator.share(payload);
+          shareStatus.textContent = "채팅방에 PDF가 보이지 않으면 ‘PDF 저장’을 눌러 직접 첨부해 주세요.";
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
     }
-    const href=URL.createObjectURL(pdf),download=make("a");
-    download.href=href;download.download=filename;
-    document.body.append(download);download.click();download.remove();
-    setTimeout(()=>URL.revokeObjectURL(href),30000);
-    shareStatus.textContent="PDF를 저장했어요. 다운로드한 파일을 첨부해 공유할 수 있습니다.";
-  }catch(error){
-    console.error("사주 PDF 생성 실패",error);
-    shareStatus.textContent="PDF를 만들지 못했어요. 잠시 후 다시 시도해 주세요.";
-  }finally{shareButton.disabled=false;}
-});
+    downloadPdf(pdf);
+  } catch (error) {
+    console.error("사주 PDF 내보내기 실패", error);
+    shareStatus.textContent = "PDF를 내보내지 못했어요. 잠시 후 다시 시도해 주세요.";
+  } finally {
+    downloadButton.disabled = false;
+    shareButton.disabled = false;
+  }
+}
+
+downloadButton.addEventListener("click", () => exportPdf(false));
+shareButton.addEventListener("click", () => exportPdf(true));
