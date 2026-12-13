@@ -55,3 +55,196 @@ footer{font-size:.82rem;padding-top:7px}
 .account-actions span{overflow-wrap:anywhere;min-width:0}
 #account-status{margin:0;text-align:right;font-size:.86rem;color:var(--muted)}
 button:disabled{cursor:default;opacity:.65}
+
+/* Celestial background and gold-rimmed panels */
+:root {
+  --bg: #101424;
+  --panel: #1b2032;
+  --ink: #f5efe9;
+  --muted: #d1cbd4;
+  --edge: #c9b6a048;
+  --gold: #f4d898;
+  --frame: #c3a87881;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", Batang, serif;
+}
+body {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 8% 15rem, #47305382, transparent 31rem),
+    radial-gradient(ellipse at 88% 12rem, #273a6480, transparent 34rem),
+    radial-gradient(ellipse at 95% 45rem, #38244e65, transparent 32rem),
+    var(--bg);
+}
+.sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 64rem;
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.sky-ring, .hero-wheel {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--frame);
+  background:
+    radial-gradient(circle, transparent 37%, #bca47969 37.2% 37.6%, transparent 37.8% 61%, #bca47961 61.2% 61.6%, transparent 62% 66%, #bca47982 66.2% 66.5%, transparent 67%),
+    repeating-conic-gradient(from 15deg, #bca47958 0deg .35deg, transparent .45deg 30deg);
+}
+.sky-ring::after, .hero-wheel::after {
+  content: "";
+  position: absolute;
+  inset: 23%;
+  border-radius: 50%;
+  border: 1px solid #c6aa7670;
+  background: radial-gradient(circle, #161827, #1a1b31 64%, #1a1b3100 72%);
+}
+.sky-ring-left { width: 27rem; top: -15rem; left: -9rem; opacity: .48; transform: rotate(-13deg); }
+.sky-ring-right { width: 25rem; top: 8rem; right: -12rem; opacity: .48; transform: rotate(25deg); }
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  opacity: .8;
+  background-image:
+    radial-gradient(circle at 11% 12%, #fff5ce 0 1px, transparent 3px),
+    radial-gradient(circle at 21% 26%, #e1bd81 0 1px, transparent 3px),
+    radial-gradient(circle at 71% 12%, #fff2bb 0 1px, transparent 4px),
+    radial-gradient(circle at 89% 24%, #e1bd81 0 1px, transparent 4px),
+    radial-gradient(circle at 7% 57%, #fff2bb 0 1px, transparent 3px),
+    radial-gradient(circle at 96% 62%, #e1bd81 0 1px, transparent 3px),
+    radial-gradient(circle, #ddc69d91 0 1px, transparent 1.6px),
+    radial-gradient(circle, #abbed48a 0 .55px, transparent 1.3px);
+  background-size: auto, auto, auto, auto, auto, auto, 119px 147px, 73px 91px;
+  background-position: center, center, center, center, center, center, 49px 23px, 3px 14px;
+}
+.wrap { width: min(900px, calc(100% - 36px)); padding: 0 0 36px; }
+.account {
+  position: relative;
+  margin: 0;
+  min-height: 64px;
+  padding: 10px 0;
+  align-content: center;
+}
+.account::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  border-bottom: 1px solid #c6bcc63b;
+}
+.account-actions { gap: 9px; }
+.account-actions button { min-height: 40px; }
+#account-name::before { content: "◉"; margin-right: .45em; color: var(--gold); }
+#account-status:empty { display: none; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 197px;
+  margin: 0;
+  padding: 12px 0 26px;
+  overflow: hidden;
+}
+.hero-wheel {
+  z-index: -1;
+  width: min(312px, 78vw);
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: .73;
+  mask-image: linear-gradient(#000 38%, #0005 76%, transparent);
+}
+.hero-symbol {
+  color: #f2d698;
+  font: 31px/1.1 Georgia, serif;
+  text-shadow: 0 0 13px #f6c670a6;
+}
+.hero h1 {
+  margin: 3px 0 9px;
+  color: var(--gold);
+  font: 800 clamp(48px, 9vw, 79px)/1.08 var(--serif);
+  letter-spacing: -.075em;
+  text-shadow: 0 2px 1px #835b3c, 0 0 25px #d7954170;
+}
+.hero p { margin: 0; font-size: clamp(.91rem, 2.1vw, 1.13rem); color: #eee6e4; text-wrap: balance; }
+.panel, dialog {
+  position: relative;
+  margin: 0 0 16px;
+  border: 1px solid var(--frame);
+  border-radius: 13px;
+  background: linear-gradient(132deg, #30283dec, #191f31f5 52%, #2a2239ea);
+  box-shadow: inset 0 0 0 4px #16182892, inset 0 0 0 5px #c7ae7d38, 0 9px 26px #06081150;
+}
+#question { padding: clamp(19px, 3.4vw, 28px); }
+.frame-corners {
+  position: absolute;
+  pointer-events: none;
+  inset: 8px;
+  --corner: linear-gradient(90deg, #bfa374 1px, transparent 1px 5px, #bfa374 5px 6px, transparent 6px), linear-gradient(#bfa374 1px, transparent 1px 5px, #bfa374 5px 6px, transparent 6px);
+  background: var(--corner);
+  background-size: 17px 17px;
+  mask-image: linear-gradient(#000,#000), linear-gradient(#000,#000), linear-gradient(#000,#000), linear-gradient(#000,#000);
+  mask-repeat: no-repeat;
+  mask-size: 17px 17px;
+  mask-position: top left, top right, bottom left, bottom right;
+  opacity: .6;
+}
+fieldset { border-color: #d2b88862; padding-top: 10px; margin-bottom: 16px; }
+legend, #result-title { color: var(--gold); font-weight: 800; letter-spacing: -.025em; }
+legend { padding-right: 12px; font-size: 1.3rem; }
+.fields { column-gap: 13px; row-gap: 11px; }
+.date-grid { gap: 10px; }
+label { color: #e2dae1; gap: 5px; }
+input:not([type=checkbox]), select {
+  border-color: #c8c2d54d;
+  border-radius: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  background: #121728b5;
+}
+select { background: #272c40; }
+input:disabled { opacity: .63; }
+input:not([type=checkbox]):focus-visible, select:focus-visible { outline-offset: 1px; }
+button { background: #2c3044; border-color: #c3b7d04d; }
+.primary {
+  position: relative;
+  min-height: 54px;
+  border: 1px solid #f4d487;
+  border-radius: 9px;
+  color: #2b1c16;
+  font-size: 1.1rem;
+  background: linear-gradient(173deg, #ffe7a0 0%, #f2cd7c 48%, #c48a44 50%, #dfad5f 100%);
+  box-shadow: inset 0 0 0 3px #a76b343e, inset 0 0 0 4px #fff0bf8f, 0 0 21px #ddb0644d;
+}
+.primary:hover:not(:disabled) { filter: brightness(1.09); }
+.toggle input { accent-color: #efca80; }
+#result-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 1.4rem;
+  margin: 18px 0 12px;
+}
+#result-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #c9a96ea6, transparent);
+}
+footer { color: var(--muted); }
+@media (max-width: 540px) {
+  .wrap { width: calc(100% - 24px); }
+  .hero { min-height: 173px; padding-bottom: 20px; }
+  .sky-ring-left { left: -17rem; }
+  .sky-ring-right { right: -18rem; }
+  .fields { column-gap: 8px; }
+  .date-grid { gap: 6px; }
+  input:not([type=checkbox]), select { padding-inline: 8px; }
+  .account-actions span { font-size: .86rem; }
+}

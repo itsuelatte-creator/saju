@@ -1,8 +1,8 @@
 const cachePrefix = "saju-app-";
-const cacheName = cachePrefix + "v1";
+const cacheName = cachePrefix + "v2";
 const files = [
   "/",
-  "/saju.css",
+  "/saju.css?v=celestial",
   "/saju.mjs?v=pdf-download",
   "/calculate.mjs",
   "/readings.mjs",

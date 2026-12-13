@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#130e1f"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/saju-192.png"><title>사주운세</title><link rel="stylesheet" href="./saju.css">
+<meta name="theme-color" content="#101424"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/saju-192.png"><title>사주운세</title><link rel="stylesheet" href="./saju.css?v=celestial">
 <script src="./vendor/lunar.js" defer></script><script type="module" src="./saju.mjs?v=pdf-download"></script>
-<script type="module" src="./account.mjs"></script><script type="module" src="./install.mjs"></script></head><body><main class="wrap">
+<script type="module" src="./account.mjs"></script><script type="module" src="./install.mjs"></script></head><body><div class="sky" aria-hidden="true"><span class="sky-ring sky-ring-left"></span><span class="sky-ring sky-ring-right"></span><span class="sky-stars"></span></div><main class="wrap">
 <section class="account" aria-label="앱 설치 및 Google 계정">
   <div class="actions account-actions"><button id="install-app" type="button">앱 설치</button>
     <span id="account-name" hidden></span>
@@ -12,9 +12,9 @@
   </div>
   <p id="account-status" role="status">로그인 준비 중…</p>
 </section>
-<header><span class="ornament" aria-hidden="true">✦</span><h1>사주운세</h1><p>사주 원국과 올해의 흐름으로 나에게 맞는 질문을 살펴보세요.</p></header>
+<header class="hero"><div class="hero-wheel" aria-hidden="true"></div><span class="hero-symbol" aria-hidden="true">☯</span><h1>사주운세</h1><p>사주 원국과 올해의 흐름으로 나에게 맞는 질문을 살펴보세요.</p></header>
 <section id="shared" class="panel" hidden aria-labelledby="shared-title"><h2 id="shared-title">공유된 사주운세 요약</h2><p id="shared-summary"></p></section>
-<form id="question" class="panel" method="post">
+<form id="question" class="panel" method="post"><span class="frame-corners" aria-hidden="true"></span>
 <div id="self"></div>
 <label>궁금한 주제 <select name="topic"><option value="all">종합</option><option value="wealth">재물</option><option value="love">연애</option><option value="work">직업</option><option value="health">건강</option></select></label>
 <label class="toggle"><input type="checkbox" id="compare"> 궁합도 보기</label>
